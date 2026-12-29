@@ -65,6 +65,24 @@ const facialCorporal = defineCollection({
           detalles: z.array(parTexto).optional(),
           puntosTitulo: z.string().optional(),
           puntos: z.array(z.string()).optional(),
+          // Cuidados propios de esta modalidad (p. ej. Skinretin): un
+          // desplegable dentro de su tarjeta. `aviso` se ve siempre, fuera
+          // del desplegable: úsalo para lo que afecta a la seguridad
+          cuidados: z
+            .object({
+              titulo: z.string().default("Cuidados después de la sesión"),
+              texto: z.string().optional(),
+              grupos: z.array(
+                z.object({
+                  titulo: z.string(),
+                  nota: z.string().optional(),
+                  // Un punto es una frase o { titulo, texto } («Hidratación: …»)
+                  puntos: z.array(z.union([z.string(), parTexto])),
+                }),
+              ),
+              aviso: z.string().optional(),
+            })
+            .optional(),
         }),
       )
       .optional(),

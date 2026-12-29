@@ -509,7 +509,44 @@
             "titulo": "Sesiones",
             "texto": "Recomendamos una media de 3, con 15 días entre ellas."
           }
-        ]
+        ],
+        "cuidados": {
+          "grupos": [
+            {
+              "titulo": "Fotoprotección",
+              "puntos": [
+                "Usa cada día protector solar de amplio espectro SPF 50+.",
+                "Evita la exposición solar directa y protege especialmente las zonas tratadas."
+              ]
+            },
+            {
+              "titulo": "Hidratación y reparación",
+              "puntos": [
+                "Mantén la piel hidratada con productos reparadores adecuados.",
+                "Refuerza tu rutina hidratante para favorecer la recuperación de la piel."
+              ]
+            },
+            {
+              "titulo": "Mantenimiento en casa",
+              "nota": "Solo si te lo recomendamos en el centro.",
+              "puntos": [
+                "Empieza con Skinretin 0,3% entre 24 y 48 horas después de la sesión, cuando la piel haya recuperado su estado normal.",
+                "Aplícalo solo por la noche, sobre la piel limpia y seca.",
+                "Las dos primeras semanas, úsalo en noches alternas.",
+                "Si tu piel lo tolera bien, aumenta poco a poco la frecuencia hasta usarlo a diario."
+              ]
+            },
+            {
+              "titulo": "Posibles reacciones",
+              "puntos": [
+                "Puede aparecer una ligera descamación.",
+                "También puedes notar sequedad o sensibilidad en la piel.",
+                "Son reacciones esperables mientras la piel se adapta al retinol. Si la irritación continúa, espacia las aplicaciones y consúltanos."
+              ]
+            }
+          ],
+          "aviso": "No utilices retinoides durante el embarazo o la lactancia, ni si estás buscando un embarazo."
+        }
       },
       {
         "titulo": "Hidratación con diatermia, ácido hialurónico y vitamina C",
@@ -527,7 +564,45 @@
         "titulo": "Hollywood Peel",
         "subtitulo": "Para pieles con poros dilatados, exceso de grasa, textura irregular o falta de luminosidad.",
         "texto": "Tratamiento con láser Nd:YAG III y carbón activo que ayuda a purificar la piel, mejorar el aspecto de los poros y conseguir un rostro más uniforme, suave y luminoso.",
-        "precio": "79€"
+        "precio": "79€",
+        "cuidados": {
+          "texto": "Después del tratamiento, la piel queda limpia, luminosa y con una sensación inmediata de frescor y confort.",
+          "grupos": [
+            {
+              "titulo": "Para mantener los resultados",
+              "puntos": [
+                {
+                  "titulo": "Protección solar SPF 50",
+                  "texto": "úsala a diario y evita la exposición solar directa."
+                },
+                {
+                  "titulo": "Hidratación",
+                  "texto": "mantén la piel bien hidratada con productos suaves y adecuados a tu tipo de piel."
+                },
+                {
+                  "titulo": "Limpieza delicada",
+                  "texto": "usa limpiadores suaves y evita frotar o irritar la piel."
+                },
+                {
+                  "titulo": "Sin exfoliantes ni activos intensivos",
+                  "texto": "deja temporalmente los retinoides, los ácidos exfoliantes y los productos irritantes."
+                },
+                {
+                  "titulo": "Sin calor intenso",
+                  "texto": "si notas la piel sensible o enrojecida, no te expongas a fuentes de calor excesivo."
+                }
+              ]
+            },
+            {
+              "titulo": "Posibles reacciones",
+              "puntos": [
+                "Puedes notar un ligero enrojecimiento o sensibilidad pasajera. La piel suele recuperar enseguida su aspecto habitual.",
+                "No suele aparecer descamación ni hace falta un periodo de recuperación.",
+                "Si aparece irritación persistente o cualquier reacción inesperada, contacta con el centro para que podamos valorar tu piel."
+              ]
+            }
+          ]
+        }
       },
       {
         "titulo": "Lifting iónico",
