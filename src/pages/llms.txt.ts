@@ -4,7 +4,7 @@
 // que precios, horario y contacto nunca se desfasan respecto a la web.
 import type { APIRoute } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
-import { DIRECCION, EMAIL, HORARIO, TELEFONO, WHATSAPP } from "../data/contacto";
+import { DIRECCION, EMAIL, HORARIO, TELEFONO, TITULAR, WHATSAPP } from "../data/contacto";
 import depilacion from "../data/depilacionLaser.json";
 import medicina from "../data/medicinaEstetica.json";
 import metodo from "../data/metodoDeleic.json";
@@ -82,6 +82,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- Teléfono: ${TELEFONO.visible}`,
     `- WhatsApp (reservas): ${whatsappVisible}`,
     `- Email: ${EMAIL}`,
+    `- Nº de registro sanitario del centro: ${TITULAR.registroSanitario}`,
     `- Horario: ${horas(HORARIO.invierno)}`,
     `- Horario de verano (${HORARIO.periodoVerano}): ${horas(HORARIO.verano)}`,
     "",
@@ -90,6 +91,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [${depilacion.hero.titulo}](${url("/depilacion-laser/")}): ${depilacion.hero.subtitulo}`,
     `- [Tratamientos faciales y corporales](${url("/facial-corporal/")}): Cosmética profesional y protocolos personalizados para cada tipo de piel.`,
     `- [Medicina estética](${url("/medicina-estetica/")}): ${medicina.seo.description}`,
+    `  - Al frente: ${medicina.doctora.tratamiento} ${medicina.doctora.nombre}, ${medicina.doctora.cargo.toLowerCase()}. ${medicina.doctora.titulacion}, nº de colegiada ${medicina.doctora.colegiada}.`,
     `- [${micro.hero.titulo}](${url("/micropigmentacion/")}): ${micro.seo.description}`,
     `- [Método Deleic](${url("/metodo-deleic/")}): ${metodo.seo.description.replaceAll("{precio}", `${metodo.precio.valor} €`)}`,
     "",
@@ -102,7 +104,7 @@ export const GET: APIRoute = async ({ site }) => {
         `- Zona ${g.talla} (${g.nombre}), ${g.precio} €: ${g.zonas.join(", ")}${g.regalo ? `. ${g.regalo}` : ""}`,
     ),
     "",
-    "### Método Deleic (diagnóstico facial avanzado)",
+    "### Método Deleic (diagnóstico facial 3D)",
     "",
     `- ${metodo.precio.valor} €. Si se contrata un plan, se descuenta del precio del plan.`,
     "",

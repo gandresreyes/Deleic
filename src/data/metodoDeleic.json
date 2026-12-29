@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Diagnóstico facial avanzado en León: Método Deleic | Deleic",
-    "description": "Diagnóstico facial con 8 tipos de luz y 19 indicadores: hidratación, manchas, poros, arrugas, sensibilidad y acné, para un plan a tu medida. {precio}."
+    "title": "Diagnóstico facial 3D en León: Método Deleic | Deleic",
+    "description": "Diagnóstico facial 3D con 8 tipos de luz y 19 indicadores: hidratación, manchas, poros, arrugas, sensibilidad y acné, para un plan a tu medida. {precio}."
   },
   "precio": {
     "valor": 29,
@@ -10,11 +10,11 @@
   },
   "hero": {
     "eyebrow": "Método Deleic",
-    "titulo": "Diagnóstico facial avanzado en León",
+    "titulo": "Diagnóstico facial 3D en León",
     "subtitulo": "Conoce tu piel. Tratamos lo que realmente necesita.",
     "ctaPrincipal": {
       "texto": "Reservar diagnóstico",
-      "mensaje": "Hola, me gustaría reservar el diagnóstico facial avanzado del Método Deleic."
+      "mensaje": "Hola, me gustaría reservar el diagnóstico facial 3D del Método Deleic."
     },
     "ctaSecundario": {
       "texto": "Qué analizamos",
@@ -44,12 +44,12 @@
       }
     ],
     "imagen": "/img/metodo-deleic/hero.webp",
-    "imagenAlt": "Especialista de Deleic realizando un diagnóstico facial avanzado"
+    "imagenAlt": "Especialista de Deleic realizando un diagnóstico facial 3D"
   },
   "queEs": {
     "eyebrow": "¿Qué es el Método Deleic?",
     "titulo": "Lo que el espejo no te enseña",
-    "antes": "Nuestro sistema de diagnóstico facial avanzado analiza tu piel con 8 tipos de luz y 19 indicadores objetivos para detectar lo que no se ve a simple vista y crear un ",
+    "antes": "Nuestro diagnóstico facial 3D analiza tu piel con 8 tipos de luz y 19 indicadores objetivos para detectar lo que no se ve a simple vista y crear un ",
     "destacado": "plan de tratamiento 100% personalizado",
     "despues": " para ti.",
     "porQue": {
@@ -295,12 +295,12 @@
   ],
   "oferta": {
     "eyebrow": "Tu primer paso",
-    "etiqueta": "Diagnóstico facial Deleic",
+    "etiqueta": "Diagnóstico facial 3D",
     "descuento": "Si contratas un plan, se descuenta del precio del plan",
     "preparacion": "Ven con la piel limpia, sin maquillaje ni cremas desde al menos hora y media antes",
     "cta": {
       "texto": "Reservar diagnóstico",
-      "mensaje": "Hola, me gustaría reservar el diagnóstico facial avanzado del Método Deleic."
+      "mensaje": "Hola, me gustaría reservar el diagnóstico facial 3D del Método Deleic."
     }
   },
   "lema": {
@@ -309,7 +309,7 @@
   },
   "faq": {
     "eyebrow": "Preguntas frecuentes",
-    "titulo": "Todo sobre el diagnóstico facial",
+    "titulo": "Todo sobre el diagnóstico facial 3D",
     "items": [
       {
         "pregunta": "¿Duele?",

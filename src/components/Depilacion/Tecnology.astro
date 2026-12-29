@@ -10,13 +10,14 @@ const { tecnologia } = data;
   class="group relative overflow-hidden card seccion-card bg-secondary-content text-white"
   aria-labelledby="tecnologia-heading"
 >
-  <!-- Imagen -->
+  <!-- Imagen: foto del fabricante sobre negro; la máscara funde su borde
+       derecho con el fondo de la tarjeta -->
   <Foto
     src={tecnologia.imagen}
     sizes={sizesCubre(tecnologia.imagen, [["", "896px", 1.2]])}
     alt={tecnologia.imagenAlt}
     loading="lazy"
-    class="absolute inset-0 h-full w-full object-cover object-left transition-all duration-700 ease-out group-hover:scale-105 group-hover:-translate-x-6 hidden lg:block max-w-4xl"
+    class="absolute inset-0 h-full w-full object-cover object-left mask-[linear-gradient(to_right,black_55%,transparent)] transition-all duration-700 ease-out group-hover:scale-105 group-hover:-translate-x-6 hidden lg:block max-w-4xl"
   />
   <!-- Overlay oscuro -->
   <div aria-hidden="true" class="absolute inset-0 bg-black/40"></div>

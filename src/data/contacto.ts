@@ -21,10 +21,10 @@ export const TITULAR = {
   nombreComercial: "Deleic",
   nif: "33557579G",
   domicilio: "C/ Gran Vía de San Marcos 33, bajo izq. int., 24001 León",
-  // Nº de autorización de centro sanitario (Junta de Castilla y León), si el
-  // centro la tiene por ofrecer medicina estética. Se muestra en el Aviso legal
-  // solo cuando está rellenado. No inventar: pedirlo a la titular.
-  registroSanitario: "",
+  // Nº de registro sanitario del centro (Registro de centros sanitarios de
+  // Castilla y León), dado por la titular el 2026-12-29. Sale en el Aviso legal,
+  // en Medicina estética, en el schema del negocio y en llms.txt.
+  registroSanitario: "24-C3-0350",
 };
 
 export const DIRECCION = {

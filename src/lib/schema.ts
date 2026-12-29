@@ -73,6 +73,19 @@ export const negocio = (site: URL) => ({
   openingHoursSpecification: horario(),
   foundingDate: String(APERTURA),
   founder: fundadora(site),
+  // Nº de registro de centro sanitario (lo exige la publicidad sanitaria)
+  ...(TITULAR.registroSanitario && {
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Registro de centros sanitarios",
+      name: "Nº de registro sanitario",
+      identifier: TITULAR.registroSanitario,
+      recognizedBy: {
+        "@type": "GovernmentOrganization",
+        name: "Junta de Castilla y León",
+      },
+    },
+  }),
 });
 
 /** Migas de pan: [nombre, ruta] desde la portada hasta la página actual */

@@ -167,13 +167,13 @@
       },
       {
         "titulo": "Arrugas de expresión",
-        "texto": "Suavizar el tercio superior del rostro.",
+        "texto": "Suavizar las líneas que marcan los gestos.",
         "items": [
           {
-            "nombre": "Toxina botulínica",
+            "nombre": "Tercio superior",
             "resumen": "Frente, entrecejo y contorno de ojos.",
-            "texto": "Tipo A: reduce la contracción muscular y suaviza los músculos del tercio superior, especialmente frente, entrecejo y contorno. Otras indicaciones bajo prescripción médica, como el bruxismo.",
-            "duracion": "4 meses (toxina líquida: 6 meses aprox.)",
+            "texto": "Relaja la contracción muscular que marca las arrugas de expresión del tercio superior del rostro: frente, entrecejo y contorno de ojos. Otras indicaciones, como el bruxismo, bajo valoración médica.",
+            "duracion": "4 meses (fórmula líquida: 6 meses aprox.)",
             "precios": [
               {
                 "concepto": "1 vial",
@@ -184,7 +184,7 @@
                 "precio": "599€"
               },
               {
-                "concepto": "Toxina líquida (más efecto y duración)",
+                "concepto": "Fórmula líquida (más efecto y duración)",
                 "precio": "350€"
               },
               {
@@ -347,9 +347,9 @@
             ]
           },
           {
-            "nombre": "Dutasterida + tratamiento capilar",
+            "nombre": "Tratamiento anticaída",
             "resumen": "Caída del pelo de origen hormonal, con control médico.",
-            "texto": "Medicamento que inhibe la enzima 5-alfa-reductasa y reduce la conversión de testosterona en dihidrotestosterona (DHT), implicada en la alopecia androgenética. Puede utilizarse en determinados pacientes bajo control médico.",
+            "texto": "Tratamiento médico para la alopecia androgenética, la caída del pelo de origen hormonal, combinado con tratamiento capilar. Se indica en determinados pacientes tras la valoración y siempre bajo control médico.",
             "precios": [
               {
                 "concepto": "1 sesión",
@@ -500,6 +500,19 @@
         ]
       }
     ]
+  },
+  "doctora": {
+    "eyebrow": "Quién te atiende",
+    "titulo": "Tus tratamientos, en manos médicas",
+    "nombre": "Irina Lozovaia",
+    "tratamiento": "Dra.",
+    "iniciales": "IL",
+    "cargo": "Médica estética",
+    "texto": "La Dra. Irina Lozovaia es la médica de Deleic y está al frente de la medicina estética del centro.",
+    "titulacion": "Licenciada en Medicina y Cirugía",
+    "colegiada": "094202418",
+    "imagen": "/img/medicinaEstetica/doctora.webp",
+    "imagenAlt": "Dra. Irina Lozovaia, médica estética de Deleic, con bata blanca"
   },
   "ayuda": {
     "titulo": "¿No sabes cuál es el tuyo?",

@@ -384,7 +384,7 @@
         "texto": "Como especialistas en cejas, también hacemos diseño y depilación de cejas.",
         "items": [
           {
-            "concepto": "Depilación de cejas con micropigmentación",
+            "concepto": "Depilación de cejas micropigmentadas",
             "precio": "8€"
           },
           {
@@ -435,6 +435,7 @@
       "Una sesión relajante, no solo estética"
     ],
     "paraQuienEs": "Para personas con ojeras, bolsas por retención de líquidos o flacidez en el contorno de ojos. La combinación exacta depende del diagnóstico previo.",
+    "duracionSesion": "40 min",
     "contraindicaciones": [
       "Las bolsas por acumulación de grasa no se tratan en cabina: requieren valoración quirúrgica"
     ],
