@@ -122,9 +122,22 @@ const ficha = [
   href?: string;
 }[];
 
-const tieneCuidados =
+// Cuidados generales (lista + "Ten en cuenta") y los propios de cada
+// modalidad (p. ej. Skinretin): todos van en la sección de cuidados
+const tieneCuidadosGenerales =
   (t.cuidados && t.cuidados.length > 0) ||
   (t.contraindicaciones && t.contraindicaciones.length > 0);
+const cuidadosModalidades = (t.modalidades ?? []).filter((m) => m.cuidados);
+// Ancla de su fila: "Hollywood Peel" → "cuidados-hollywood-peel"
+const anclaCuidados = (titulo: string) =>
+  "cuidados-" +
+  titulo
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const tieneCuidados = tieneCuidadosGenerales || cuidadosModalidades.length > 0;
 
 // Secciones presentes: alimentan el índice y la numeración
 const secciones = [
@@ -543,8 +556,7 @@ const schema = { "@context": "https://schema.org", "@graph": graph };
               <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight">
                 {t.modalidadesTitulo ?? "Modalidades"}
               </h2>
-              {/* Con unos cuidados abiertos, la tarjeta vecina no se estira */}
-              <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 has-[details[open]]:items-start">
+              <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {t.modalidades.map((m) => (
                   <article class="flex flex-col rounded-3xl bg-base-200 p-6 md:only:col-span-2">
                     {m.etiqueta && (
@@ -623,83 +635,26 @@ const schema = { "@context": "https://schema.org", "@graph": graph };
                         ))}
                       </ul>
                     )}
-                    {/* Cuidados de la modalidad: desplegable (como la FAQ) y el
-                        aviso de seguridad siempre a la vista */}
                     {m.cuidados && (
-                      <details class="group mt-5 rounded-2xl bg-base-100 ring-1 ring-black/5">
-                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden p-4 text-sm font-semibold text-secondary-content rounded-2xl focus-visible:outline-2 focus-visible:outline-primary">
-                          <span class="text-pretty">{m.cuidados.titulo}</span>
-                          <span
-                            class="shrink-0 w-8 h-8 rounded-full bg-base-200 group-open:bg-primary text-primary group-open:text-primary-content flex items-center justify-center transition-all duration-300 group-open:rotate-45"
-                            aria-hidden="true"
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              class="w-4 h-4"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                              stroke-width="2.2"
-                              stroke-linecap="round"
-                              set:html={icons.plus}
-                            />
-                          </span>
-                        </summary>
-                        <div class="px-4 pb-4 space-y-4">
-                          {m.cuidados.texto && (
-                            <p class="text-sm text-secondary-content/80 leading-relaxed text-pretty">
-                              {m.cuidados.texto}
-                            </p>
-                          )}
-                          {m.cuidados.grupos.map((g) => (
-                            <div>
-                              <h4 class="text-[11px] font-semibold uppercase tracking-widest text-secondary-content/65">
-                                {g.titulo}
-                              </h4>
-                              {g.nota && (
-                                <p class="mt-1 text-sm font-medium text-primary">{g.nota}</p>
-                              )}
-                              <ul class="mt-2 space-y-1.5">
-                                {g.puntos.map((p) => (
-                                  <li class="flex items-start gap-3 text-sm text-secondary-content/80 leading-relaxed text-pretty">
-                                    <span class="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
-                                    {typeof p === "string" ? (
-                                      <span>{p}</span>
-                                    ) : (
-                                      <span>
-                                        <strong class="font-semibold text-secondary-content">
-                                          {p.titulo}:
-                                        </strong>{" "}
-                                        {p.texto}
-                                      </span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
-                        </div>
-                      </details>
-                    )}
-                    {m.cuidados?.aviso && (
-                      <p class="mt-3 flex items-start gap-3 rounded-2xl bg-primary/5 p-4 text-sm text-secondary-content/80 leading-relaxed ring-1 ring-primary/10">
+                      <a
+                        href={`#${anclaCuidados(m.titulo)}`}
+                        data-abrir-cuidados
+                        class="group mt-4 self-start inline-flex items-center gap-1.5 text-sm font-medium text-primary rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        Ver cuidados después de la sesión
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          class="shrink-0 mt-0.5 w-4 h-4 text-primary"
+                          class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
-                          stroke-width="1.8"
+                          stroke-width="2"
                           stroke-linecap="round"
                           stroke-linejoin="round"
                           aria-hidden="true"
-                          set:html={icons.alert}
+                          set:html={icons.arrow}
                         />
-                        <span>
-                          <strong class="font-semibold text-secondary-content">Importante:</strong>{" "}
-                          {m.cuidados.aviso}
-                        </span>
-                      </p>
+                      </a>
                     )}
                     {m.duracion && (
                       <p class="mt-auto pt-5 flex items-center gap-2 text-sm font-medium text-secondary-content/70">
@@ -1206,12 +1161,15 @@ const schema = { "@context": "https://schema.org", "@graph": graph };
               <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest">
                 <span class="tabular-nums text-primary">{num("cuidados")}</span>
                 <span class="h-px w-8 bg-primary/30" aria-hidden="true" />
-                <span class="text-secondary-content/65">Antes y después</span>
+                <span class="text-secondary-content/65">Recomendaciones</span>
               </div>
               <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight">
-                Cuidados y precauciones
+                {tieneCuidadosGenerales
+                  ? "Cuidados y precauciones"
+                  : "Cuidados después de la sesión"}
               </h2>
 
+              {tieneCuidadosGenerales && (
               <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {t.cuidados && t.cuidados.length > 0 && (
                   <div class="rounded-3xl bg-base-200 p-6 md:only:col-span-2">
@@ -1292,6 +1250,101 @@ const schema = { "@context": "https://schema.org", "@graph": graph };
                   </div>
                 )}
               </div>
+              )}
+
+              {/* Cuidados de cada modalidad: una fila desplegable por
+                  tratamiento (estilo de la FAQ). El aviso de seguridad queda
+                  fuera del desplegable, siempre a la vista */}
+              {cuidadosModalidades.length > 0 && (
+                <div class="mt-6 space-y-3">
+                  {cuidadosModalidades.map((m) => (
+                    <div class="rounded-2xl ring-1 ring-base-300 has-[details[open]]:bg-base-200 has-[details[open]]:ring-transparent transition-colors">
+                      <details id={anclaCuidados(m.titulo)} class="group scroll-mt-28">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden p-5 rounded-2xl focus-visible:outline-2 focus-visible:outline-primary">
+                          <h3 class="font-semibold text-secondary-content text-pretty">
+                            {m.titulo}
+                          </h3>
+                          <span
+                            class="shrink-0 w-8 h-8 rounded-full bg-base-200 group-open:bg-primary text-primary group-open:text-primary-content flex items-center justify-center transition-all duration-300 group-open:rotate-45"
+                            aria-hidden="true"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="w-4 h-4"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              stroke-width="2.2"
+                              stroke-linecap="round"
+                              set:html={icons.plus}
+                            />
+                          </span>
+                        </summary>
+                        <div class="px-5 pb-5 -mt-1">
+                          {m.cuidados!.texto && (
+                            <p class="text-secondary-content/70 leading-relaxed text-pretty">
+                              {m.cuidados!.texto}
+                            </p>
+                          )}
+                          <div class="mt-4 first:mt-0 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                            {m.cuidados!.grupos.map((g) => (
+                              <div>
+                                <h4 class="text-[11px] font-semibold uppercase tracking-widest text-secondary-content/65">
+                                  {g.titulo}
+                                </h4>
+                                {g.nota && (
+                                  <p class="mt-1 text-sm font-medium text-primary">{g.nota}</p>
+                                )}
+                                <ul class="mt-2 space-y-2">
+                                  {g.puntos.map((p) => (
+                                    <li class="flex items-start gap-3 text-sm text-secondary-content/80 leading-relaxed text-pretty">
+                                      <span class="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+                                      {typeof p === "string" ? (
+                                        <span>{p}</span>
+                                      ) : (
+                                        <span>
+                                          <strong class="font-semibold text-secondary-content">
+                                            {p.titulo}:
+                                          </strong>{" "}
+                                          {p.texto}
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </details>
+                      {/* Con padding y no con margen: el margen inferior se saldría
+                          de la fila (no tiene borde, solo un ring) */}
+                      {m.cuidados!.aviso && (
+                        <div class="px-5 pb-5">
+                        <p class="flex items-start gap-3 rounded-2xl bg-primary/5 p-4 text-sm text-secondary-content/80 leading-relaxed ring-1 ring-primary/10">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="shrink-0 mt-0.5 w-4 h-4 text-primary"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            set:html={icons.alert}
+                          />
+                          <span>
+                            <strong class="font-semibold text-secondary-content">Importante:</strong>{" "}
+                            {m.cuidados!.aviso}
+                          </span>
+                        </p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
           )
         }
@@ -1555,6 +1608,27 @@ const schema = { "@context": "https://schema.org", "@graph": graph };
       )
     }
   </div>
+
+  <script>
+    // «Ver cuidados después de la sesión» (y cualquier enlace con ese ancla):
+    // abre la fila de cuidados a la que lleva. Sin JS, el enlace baja igual
+    // hasta la fila, cerrada
+    const abrir = (hash: string) => {
+      if (!hash.startsWith("#cuidados-")) return;
+      const fila = document.getElementById(hash.slice(1));
+      if (fila instanceof HTMLDetailsElement) fila.open = true;
+    };
+    function abrirCuidados() {
+      abrir(location.hash);
+      document.querySelectorAll<HTMLAnchorElement>("[data-abrir-cuidados]").forEach((a) =>
+        a.addEventListener("click", () => abrir(a.hash)),
+      );
+    }
+    document.addEventListener("astro:page-load", abrirCuidados);
+    // Otro enlace a la misma ancla (o el mismo pulsado dos veces): no recarga
+    // la página, solo cambia el hash
+    addEventListener("hashchange", () => abrir(location.hash));
+  </script>
 
   <script
     is:inline
