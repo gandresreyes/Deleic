@@ -16,91 +16,108 @@ interface Imagen {
 interface Props {
   antes: Imagen;
   despues: Imagen;
+  /** Texto tras «Después», p. ej. "1 sesión" → «Después · 1 sesión» */
+  nota?: string;
+  /** Proporción de la caja: clase de Tailwind y su ancho/alto */
+  aspecto?: { clase: string; valor: number };
+  /** Tramos de sizesCubre: [media, ancho de la caja] (la proporción es la de `aspecto`) */
+  tramos?: [media: string, ancho: string][];
   class?: string;
 }
 
-const { antes, despues, class: className } = Astro.props;
+const {
+  antes,
+  despues,
+  nota,
+  aspecto = { clase: "aspect-2/1", valor: 2 },
+  // Caja de hasta 1024px de ancho (max-w-5xl en micropigmentación)
+  tramos = [
+    ["(min-width: 1280px)", "1024px"],
+    ["", "100vw"],
+  ],
+  class: className,
+} = Astro.props;
 
-// Caja 2:1 de hasta 1024px de ancho (max-w-5xl en micropigmentación)
 const sizes = (ruta: string) =>
-  sizesCubre(ruta, [
-    ["(min-width: 1280px)", "1024px", 2],
-    ["", "100vw", 2],
-  ]);
+  sizesCubre(
+    ruta,
+    tramos.map(([media, ancho]) => [media, ancho, aspecto.valor]),
+  );
+
+const etiqueta =
+  "text-xs font-semibold uppercase tracking-widest text-secondary-content/65";
 ---
 
-<div
-  class:list={[
-    "comparador relative aspect-2/1 overflow-hidden rounded-3xl bg-base-200 select-none cursor-ew-resize touch-pan-y",
-    className,
-  ]}
-  style="--pos: 50%;"
->
-  <!-- Después de fondo; antes encima, recortado hasta la posición del tirador -->
-  <Foto
-    src={despues.imagen}
-    sizes={sizes(despues.imagen)}
-    alt={despues.alt}
-    loading="lazy"
-    draggable="false"
-    class="absolute inset-0 w-full h-full object-cover pointer-events-none"
-  />
-  <Foto
-    src={antes.imagen}
-    sizes={sizes(antes.imagen)}
-    alt={antes.alt}
-    loading="lazy"
-    draggable="false"
-    class="absolute inset-0 w-full h-full object-cover pointer-events-none"
-    style="clip-path: inset(0 calc(100% - var(--pos)) 0 0);"
-  />
-
-  <span
-    class="absolute top-4 left-4 rounded-full bg-base-100/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-secondary-content pointer-events-none"
-  >
-    Antes
-  </span>
-  <span
-    class="absolute top-4 right-4 rounded-full bg-base-100/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-secondary-content pointer-events-none"
-  >
-    Después
-  </span>
-
-  <!-- Línea y tirador (solo visual) -->
-  <div
-    class="absolute inset-y-0 left-(--pos) w-0.5 -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)] pointer-events-none"
-  >
-    <span
-      class="comparador-tirador absolute top-1/2 left-1/2 -translate-1/2 w-11 h-11 rounded-full bg-white text-primary shadow-lg flex items-center justify-center transition-[outline] outline-offset-2"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="w-5 h-5"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path>
-      </svg>
+<!-- Las etiquetas van encima de la foto, fuera de ella, para no tapar la cara -->
+<div class={className}>
+  <div class="flex items-center justify-between gap-4 pb-3">
+    <span class={etiqueta}>Antes</span>
+    <span class={etiqueta}>
+      Después{nota && <span class="text-primary"> · {nota}</span>}
     </span>
   </div>
+  <div
+    class:list={[
+      "comparador relative overflow-hidden rounded-3xl bg-base-200 select-none cursor-ew-resize touch-pan-y",
+      aspecto.clase,
+    ]}
+    style="--pos: 50%;"
+  >
+    <!-- Después de fondo; antes encima, recortado hasta la posición del tirador -->
+    <Foto
+      src={despues.imagen}
+      sizes={sizes(despues.imagen)}
+      alt={despues.alt}
+      loading="lazy"
+      draggable="false"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+    />
+    <Foto
+      src={antes.imagen}
+      sizes={sizes(antes.imagen)}
+      alt={antes.alt}
+      loading="lazy"
+      draggable="false"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      style="clip-path: inset(0 calc(100% - var(--pos)) 0 0);"
+    />
 
-  <!-- Control para teclado y lectores de pantalla. El arrastre lo gestiona el
-       contenedor: touch-pan-y deja hacer scroll vertical en móvil y reserva el
-       gesto horizontal para el comparador -->
-  <input
-    type="range"
-    min="0"
-    max="100"
-    value="50"
-    step="1"
-    aria-label="Desliza para comparar antes y después"
-    class="sr-only"
-  />
+    <!-- Línea y tirador (solo visual) -->
+    <div
+      class="absolute inset-y-0 left-(--pos) w-0.5 -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)] pointer-events-none"
+    >
+      <span
+        class="comparador-tirador absolute top-1/2 left-1/2 -translate-1/2 w-11 h-11 rounded-full bg-white text-primary shadow-lg flex items-center justify-center transition-[outline] outline-offset-2"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-5 h-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Control para teclado y lectores de pantalla. El arrastre lo gestiona el
+         contenedor: touch-pan-y deja hacer scroll vertical en móvil y reserva el
+         gesto horizontal para el comparador -->
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      step="1"
+      aria-label="Desliza para comparar antes y después"
+      class="sr-only"
+    />
+  </div>
 </div>
 
 <style>

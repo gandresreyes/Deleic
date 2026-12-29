@@ -5,6 +5,7 @@ import Layout from "../../layouts/Layout.astro";
 import Imagen from "../../components/FacialCorporal/Imagen.astro";
 import { urlImagen } from "../../lib/imagenes";
 import MetodoDeleic from "../../components/FacialCorporal/MetodoDeleic.astro";
+import Resultados from "../../components/FacialCorporal/Resultados.astro";
 import { TELEFONO, whatsapp } from "../../data/contacto";
 import { faqPage, migas, negocio, zonaServida } from "../../lib/schema";
 import { numero, preciosFacial } from "../../lib/precios";
@@ -140,6 +141,7 @@ const secciones = [
   },
   { id: "para-quien", label: "Para quién es", show: !!t.paraQuienEs },
   { id: "beneficios", label: "Beneficios", show: t.beneficios.length > 0 },
+  { id: "resultados", label: "Antes y después", show: !!t.resultados },
   {
     id: "novedad",
     label: `Novedad: ${t.novedad?.nombre}`,
@@ -732,6 +734,19 @@ const schema = { "@context": "https://schema.org", "@graph": graph };
                 ))}
               </ul>
             </section>
+          )
+        }
+
+        <!-- Antes y después -->
+        {
+          t.resultados && (
+            <Resultados
+              id="resultados"
+              num={num("resultados")}
+              texto={t.resultados.texto}
+              aviso={t.resultados.aviso}
+              casos={t.resultados.casos}
+            />
           )
         }
 

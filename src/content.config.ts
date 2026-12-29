@@ -96,6 +96,27 @@ const facialCorporal = defineCollection({
       })
       .optional(),
 
+    // Fotos de antes y después de pacientes del centro (cuadradas, sin textos
+    // ni logos, en src/assets/img/results/). `sesiones` sale en la etiqueta
+    // «Después · 1 sesión»; escríbelo solo si se sabe
+    resultados: z
+      .object({
+        texto: z.string().optional(),
+        aviso: z
+          .string()
+          .default("El resultado varía según cada persona, la zona tratada y el número de sesiones."),
+        casos: z
+          .array(
+            z.object({
+              antes: z.object({ imagen: z.string(), alt: z.string() }),
+              despues: z.object({ imagen: z.string(), alt: z.string() }),
+              sesiones: z.string().optional(),
+            }),
+          )
+          .min(1),
+      })
+      .optional(),
+
     // Precios agrupados; `destacado` pinta el grupo como un pack
     tarifas: z
       .array(

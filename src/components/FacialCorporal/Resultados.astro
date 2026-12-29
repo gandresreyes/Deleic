@@ -1,0 +1,126 @@
+---
+// src/components/FacialCorporal/Resultados.astro
+// Antes y después de pacientes del centro: el comparador deslizante de
+// micropigmentación (AntesDespues.astro) y, si hay varios casos, miniaturas
+// para elegir cuál se ve. Las miniaturas son radios y el caso visible lo
+// decide CSS con :has(), sin JS. No uses un carrusel deslizable: el gesto
+// horizontal es del comparador.
+// Fotos cuadradas, sin textos ni logos (las de Instagram los traen), en
+// src/assets/img/results/. Antes y después tienen que estar alineadas (nariz,
+// boca y barbilla en el mismo sitio): si no, la línea corta la cara en
+// puntos distintos.
+import Foto from "../Foto.astro";
+import AntesDespues from "../AntesDespues.astro";
+
+interface Imagen {
+  imagen: string;
+  alt: string;
+}
+interface Props {
+  id: string;
+  num: string;
+  texto?: string;
+  aviso: string;
+  casos: { antes: Imagen; despues: Imagen; sesiones?: string }[];
+}
+
+const { id, num, texto, aviso, casos } = Astro.props;
+const grupo = `${id}-caso`;
+
+// El caso marcado es el único que se ve
+const css =
+  `[data-galeria="${id}"] [data-caso]{display:none}` +
+  casos
+    .map(
+      (_, i) =>
+        `[data-galeria="${id}"]:has(input[value="${i}"]:checked) [data-caso="${i}"]{display:block}`,
+    )
+    .join("");
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-titulo`}
+  class="reveal scroll-mt-28 rounded-4xl bg-base-100 seccion-card ring-1 ring-black/5"
+>
+  <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest">
+    <span class="tabular-nums text-primary">{num}</span>
+    <span class="h-px w-8 bg-primary/30" aria-hidden="true"></span>
+    <span class="text-secondary-content/65">Resultados reales</span>
+  </div>
+  <h2
+    id={`${id}-titulo`}
+    class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight"
+  >
+    Antes y después
+  </h2>
+  {
+    texto && (
+      <p class="mt-4 text-secondary-content/70 leading-relaxed text-pretty">
+        {texto}
+      </p>
+    )
+  }
+
+  <Fragment set:html={`<style>${css}</style>`} />
+
+  <div
+    data-galeria={id}
+    class="mt-8 grid max-w-xl xl:max-w-none xl:grid-cols-[3fr_2fr] gap-5 items-start"
+  >
+    <div>
+      {
+        casos.map((c, i) => (
+          <div data-caso={i}>
+            <AntesDespues
+              antes={c.antes}
+              despues={c.despues}
+              nota={c.sesiones}
+              aspecto={{ clase: "aspect-square", valor: 1 }}
+              tramos={[
+                ["(min-width: 1536px)", "490px"],
+                ["(min-width: 1280px)", "30vw"],
+                ["(min-width: 640px)", "576px"],
+                ["", "100vw"],
+              ]}
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      casos.length > 1 && (
+        <fieldset class="xl:mt-7">
+          <legend class="sr-only">Elige un caso</legend>
+          <div class="grid grid-cols-5 xl:grid-cols-2 gap-2 sm:gap-3">
+            {casos.map((c, i) => (
+              <label class="group relative block cursor-pointer overflow-hidden rounded-2xl bg-base-200 aspect-square ring-2 ring-transparent ring-offset-2 ring-offset-base-100 transition has-checked:ring-primary has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary">
+                <input
+                  type="radio"
+                  name={grupo}
+                  value={i}
+                  checked={i === 0}
+                  class="sr-only"
+                />
+                <span class="sr-only">
+                  Caso {i + 1}
+                  {c.sesiones && `, después de ${c.sesiones}`}
+                </span>
+                <Foto
+                  src={c.despues.imagen}
+                  alt=""
+                  sizes="(min-width: 1536px) 150px, (min-width: 1280px) 9vw, (min-width: 640px) 110px, 18vw"
+                  loading="lazy"
+                  class="h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-100 group-has-checked:opacity-100"
+                />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )
+    }
+  </div>
+
+  <p class="mt-4 text-xs text-secondary-content/65 text-pretty">{aviso}</p>
+</section>

@@ -695,6 +695,63 @@
       "Resultados progresivos, a medida que el organismo responde al estímulo",
       "Generalmente puedes retomar tus actividades habituales después de la sesión"
     ],
+    "resultados": {
+      "texto": "Pacientes tratadas con Ultrasonix facial en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/ultrasonix-1-antes.webp",
+            "alt": "Mejilla, óvalo facial y cuello con arrugas marcadas antes de Ultrasonix"
+          },
+          "despues": {
+            "imagen": "/img/results/ultrasonix-1-despues.webp",
+            "alt": "La misma zona tras una sesión de Ultrasonix facial en Deleic"
+          },
+          "sesiones": "1 sesión"
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/ultrasonix-2-antes.webp",
+            "alt": "Óvalo facial y cuello de tres cuartos antes de Ultrasonix"
+          },
+          "despues": {
+            "imagen": "/img/results/ultrasonix-2-despues.webp",
+            "alt": "Óvalo facial y cuello después de Ultrasonix facial en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/ultrasonix-3-antes.webp",
+            "alt": "Perfil de la papada y el cuello antes de Ultrasonix"
+          },
+          "despues": {
+            "imagen": "/img/results/ultrasonix-3-despues.webp",
+            "alt": "Perfil de la papada y el cuello tras una sesión de Ultrasonix facial en Deleic"
+          },
+          "sesiones": "1 sesión"
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/ultrasonix-4-antes.webp",
+            "alt": "Mejilla y óvalo facial antes de Ultrasonix"
+          },
+          "despues": {
+            "imagen": "/img/results/ultrasonix-4-despues.webp",
+            "alt": "Mejilla y óvalo facial después de Ultrasonix facial en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/ultrasonix-5-antes.webp",
+            "alt": "Óvalo facial y cuello antes de Ultrasonix"
+          },
+          "despues": {
+            "imagen": "/img/results/ultrasonix-5-despues.webp",
+            "alt": "Óvalo facial y cuello después de Ultrasonix facial en Deleic"
+          }
+        }
+      ]
+    },
     "proceso": [
       {
         "titulo": "Estudio personalizado",
