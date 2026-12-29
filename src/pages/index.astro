@@ -124,7 +124,7 @@ const schema = {
             Deleic · León
           </span>
           <h1 class="mt-5 text-[2.1rem] leading-[1.1] sm:text-5xl xl:text-[3.5rem] font-semibold tracking-tight text-balance">
-            Centro de Medicina Estética y Depilación Láser en León
+            Centro de Medicina Estética y Cuidado de la Piel en León
           </h1>
           <p class="mt-5 max-w-xl text-base sm:text-lg text-base-100/80 leading-relaxed text-pretty">
             <strong class="font-semibold text-base-100">Deleic</strong>,
@@ -160,6 +160,34 @@ const schema = {
               Ver tratamientos
             </a>
           </div>
+
+          <!-- Acceso a las promociones: enlace de texto con el punto que late
+               de «Siempre a la vanguardia» (NewFeatures), sin caja para no cargar el hero -->
+          <a
+            href="/promociones/"
+            class="group mt-6 inline-flex items-center gap-2.5 text-[15px] sm:text-base font-semibold text-base-100 underline-offset-4 decoration-base-100/50 hover:underline"
+          >
+            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span
+                class="absolute inline-flex h-full w-full rounded-full bg-primary-claro opacity-75 motion-safe:animate-ping"
+              ></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white"
+              ></span>
+            </span>
+            Promociones del mes
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-4 h-4 transition-transform motion-safe:group-hover:translate-x-0.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={icons.arrow}
+            />
+          </a>
 
           <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-base-100/80">
             {confianza.map((c) => (

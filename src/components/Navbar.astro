@@ -28,8 +28,9 @@ const tratamientos = [
   },
 ];
 
+// destacado: punto burdeos junto al nombre (las promociones cambian cada mes)
 const enlaces = [
-  { href: "/promociones/", nombre: "Promociones" },
+  { href: "/promociones/", nombre: "Promociones", destacado: true },
   { href: "/metodo-deleic/", nombre: "Método Deleic" },
   { href: "/nosotros/", nombre: "Nosotros" },
 ];
@@ -141,9 +142,12 @@ const icons = {
               <a
                 href={e.href}
                 aria-current={esActual(e.href) ? "page" : undefined}
-                class="block rounded-full px-4 py-2 transition-colors hover:bg-base-200 aria-[current=page]:text-primary"
+                class="flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors hover:bg-base-200 aria-[current=page]:text-primary"
               >
                 {e.nombre}
+                {e.destacado && (
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                )}
               </a>
             </li>
           ))
@@ -269,7 +273,12 @@ const icons = {
                     aria-current={esActual(e.href) ? "page" : undefined}
                     class="flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 transition-colors hover:bg-base-200 active:bg-base-200 aria-[current=page]:text-primary"
                   >
-                    {e.nombre}
+                    <span class="flex items-center gap-2">
+                      {e.nombre}
+                      {e.destacado && (
+                        <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                      )}
+                    </span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-4 h-4 text-secondary-content/30"

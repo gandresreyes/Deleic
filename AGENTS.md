@@ -142,6 +142,41 @@ Usa las clases canónicas de Tailwind v4 (`bg-linear-to-r`, `bg-size-[...]`,
   schema, con URL fija; es el mismo que `src/assets/img/deleicLogo.webp` en PNG:
   si cambia uno, cambia el otro).
 
+### Buenas prácticas y técnicas modernas
+
+- **Plataforma antes que JavaScript.** Si el navegador ya lo resuelve, se usa eso:
+  `popover` (vistas grandes, menús), `details/summary` (FAQ, acordeones),
+  `<template>` (moldes que rellena un script), `dialog`, `:has()`, `@container`,
+  `color-mix()`, `dvh`, `text-balance`/`text-pretty`. Solo funciones *Baseline*
+  (disponibles en todos los navegadores actuales; compruébalo en caniuse.com o
+  web.dev/baseline). Una más nueva solo si sin ella todo sigue funcionando.
+- **Mejora progresiva.** El HTML del build ya trae el contenido completo y funciona
+  sin JS; el script solo lo mejora (p. ej. las promociones de WordPress: salen en
+  el build y el navegador las cambia si hay algo más nuevo). Si un `fetch` falla,
+  se queda lo del build, sin errores ni huecos.
+- **Scripts con `<ClientRouter />`:** se inician en `astro:page-load`, no al cargar
+  el módulo, para que funcionen también al navegar entre páginas. Datos de
+  WordPress o de fuera, siempre como texto (`textContent`), nunca como HTML.
+- **Core Web Vitals.**
+  - LCP: la imagen del hero con `fetchpriority="high"` y sin `lazy`; todo lo
+    demás con `loading="lazy"`.
+  - CLS: toda imagen lleva `width`/`height` o `aspect-*`.
+  - INP: nada de trabajo pesado en eventos de scroll; usa `IntersectionObserver`.
+  - Ni librerías JS para lo que hacen CSS o la plataforma, ni scripts de terceros.
+- **Accesibilidad (WCAG 2.2 AA).**
+  - Contraste mínimo del texto con opacidad: `text-secondary-content/65` sobre
+    claro y `text-white/50` sobre oscuro. `text-success` no sirve como texto.
+  - Foco visible en todo lo que se pulsa (`focus-visible:outline-*`) y áreas
+    táctiles de al menos 40px (`h-10 w-10`).
+  - Imágenes decorativas dentro de un enlace con `alt=""`, para que el enlace no
+    se lea dos veces.
+  - Un enlace o botón dice adónde va o qué hace, sin «pulsa aquí».
+- **Movimiento:** animaciones con `motion-safe:`, o un bloque
+  `prefers-reduced-motion` que las quite. Solo se animan `transform` y `opacity`.
+- **Comprobar antes de dar algo por hecho:** capturas en escritorio (1440px) y
+  móvil (375–500px), y comparar con el bloque equivalente del sitio. Un cambio no
+  baja la nota de Lighthouse (accesibilidad está en 100).
+
 ### Contenido y redacción
 
 - Cada idea aparece **una sola vez** por página. Antes de añadir un texto, comprueba
