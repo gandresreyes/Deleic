@@ -542,6 +542,21 @@
       "Una sesión relajante, no solo estética"
     ],
     "paraQuienEs": "Para personas con ojeras, bolsas por retención de líquidos o flacidez en el contorno de ojos. La combinación exacta depende del diagnóstico previo.",
+    "resultados": {
+      "texto": "Un caso tratado en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/contorno-1-antes.webp",
+            "alt": "Contorno de ojos con arrugas finas y líneas de expresión antes del tratamiento"
+          },
+          "despues": {
+            "imagen": "/img/results/contorno-1-despues.webp",
+            "alt": "El mismo contorno de ojos, con la piel más lisa, tras el tratamiento en Deleic"
+          }
+        }
+      ]
+    },
     "duracionSesion": "40 min",
     "contraindicaciones": [
       "Las bolsas por acumulación de grasa no se tratan en cabina: requieren valoración quirúrgica"
