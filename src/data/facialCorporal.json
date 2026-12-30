@@ -267,6 +267,41 @@
       "Renovación epidérmica y mayor luminosidad",
       "Reducción de poro, uniformidad y mejora de la calidad cutánea"
     ],
+    "resultados": {
+      "texto": "Casos tratados en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/despigmentante-1-antes.webp",
+            "alt": "Nariz, labio superior y mejilla con manchas marrones antes del tratamiento despigmentante"
+          },
+          "despues": {
+            "imagen": "/img/results/despigmentante-1-despues.webp",
+            "alt": "La misma zona, con las manchas del labio superior y la mejilla aclaradas, tras el tratamiento despigmentante en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/despigmentante-2-antes.webp",
+            "alt": "Mejilla y mandíbula con manchas antes del tratamiento despigmentante"
+          },
+          "despues": {
+            "imagen": "/img/results/despigmentante-2-despues.webp",
+            "alt": "La misma mejilla, con un tono más uniforme, tras el tratamiento despigmentante en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/despigmentante-3-antes.webp",
+            "alt": "Rostro con manchas en mejillas, frente y alrededor de la boca antes del tratamiento despigmentante"
+          },
+          "despues": {
+            "imagen": "/img/results/despigmentante-3-despues.webp",
+            "alt": "El mismo rostro, con las manchas atenuadas y el tono más uniforme, tras el tratamiento despigmentante en Deleic"
+          }
+        }
+      ]
+    },
     "paraQuienEs": "Para personas con manchas solares, hormonales o causadas por medicamentos, siempre que estén bien diagnosticadas.",
     "contraindicaciones": [
       "Algunas manchas no se tratan en cabina: requieren valoración dermatológica"
