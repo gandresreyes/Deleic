@@ -777,6 +777,21 @@
       "Relaja la musculatura",
       "Sin molestias: solo un calor suave"
     ],
+    "resultados": {
+      "texto": "Un caso tratado con radiofrecuencia Symmed corporal en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/reafirmante-1-antes.webp",
+            "alt": "Abdomen y costado con flacidez y volumen antes de la radiofrecuencia Symmed"
+          },
+          "despues": {
+            "imagen": "/img/results/reafirmante-1-despues.webp",
+            "alt": "El mismo abdomen, más firme y con el costado más definido, tras la radiofrecuencia Symmed en Deleic"
+          }
+        }
+      ]
+    },
     "paraQuienEs": "Para personas que quieran mejorar su aspecto, redefinir el óvalo facial o remodelar su cuerpo.",
     "tecnologiaOMarca": "Radiofrecuencia Symmed (500 VA capacitiva / 200 W resistiva, manípulo RET)",
     "duracionSesion": "Facial: 70 min · Corporal con presoterapia: 90 min",
