@@ -134,7 +134,7 @@
       "Rutina domiciliaria incluida"
     ],
     "resultados": {
-      "texto": "Un caso tratado en nuestro centro.",
+      "texto": "Casos tratados en nuestro centro: acné activo y marcas de acné.",
       "casos": [
         {
           "antes": {
@@ -146,6 +146,17 @@
             "alt": "La misma mejilla, con menos granitos y rojeces, tras una sesión del tratamiento antiacné en Deleic"
           },
           "sesiones": "1 sesión"
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/antiacne-2-antes.webp",
+            "alt": "Mejilla y mentón con marcas de acné antes del tratamiento"
+          },
+          "despues": {
+            "imagen": "/img/results/antiacne-2-despues.webp",
+            "alt": "La misma zona, con las marcas de acné atenuadas, tras cuatro sesiones en Deleic"
+          },
+          "sesiones": "4 sesiones"
         }
       ]
     },
