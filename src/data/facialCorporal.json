@@ -416,6 +416,51 @@
       "Lifting: pestañas más largas y curvas de forma natural",
       "Indoloros y no invasivos"
     ],
+    "resultados": {
+      "texto": "Casos tratados en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/laminado-1-antes.webp",
+            "alt": "Ojo y ceja antes del lifting de pestañas"
+          },
+          "despues": {
+            "imagen": "/img/results/laminado-1-despues.webp",
+            "alt": "El mismo ojo, con las pestañas más curvas y largas, tras el lifting de pestañas en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/laminado-2-antes.webp",
+            "alt": "Ceja y pestañas antes del laminado de cejas y el lifting de pestañas"
+          },
+          "despues": {
+            "imagen": "/img/results/laminado-2-despues.webp",
+            "alt": "La misma ceja, peinada y más poblada, y las pestañas rizadas tras el laminado y el lifting en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/laminado-3-antes.webp",
+            "alt": "Ceja, con el ojo cerrado, antes del laminado de cejas"
+          },
+          "despues": {
+            "imagen": "/img/results/laminado-3-despues.webp",
+            "alt": "La misma ceja, peinada y más definida, tras el laminado de cejas en Deleic"
+          }
+        },
+        {
+          "antes": {
+            "imagen": "/img/results/laminado-4-antes.webp",
+            "alt": "Pestañas rectas antes del lifting de pestañas"
+          },
+          "despues": {
+            "imagen": "/img/results/laminado-4-despues.webp",
+            "alt": "Las mismas pestañas, rizadas y más visibles, tras el lifting de pestañas en Deleic"
+          }
+        }
+      ]
+    },
     "paraQuienEs": "Para quien quiera resaltar sus cejas o pestañas naturales sin recurrir a la pigmentación ni a las extensiones.",
     "duracionSesion": "Lifting: 60 min · Laminado: 75 min (incluye diseño de cejas)",
     "primerPaso": null,
