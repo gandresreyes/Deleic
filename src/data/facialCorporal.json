@@ -1031,6 +1031,22 @@
       "Fortalece el cabello y frena la caída",
       "Nutre el cuero cabelludo"
     ],
+    "resultados": {
+      "texto": "Un caso tratado en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/capilar-1-antes.webp",
+            "alt": "Nacimiento del pelo con poca densidad, en el que se ve el cuero cabelludo, antes del tratamiento capilar"
+          },
+          "despues": {
+            "imagen": "/img/results/capilar-1-despues.webp",
+            "alt": "La misma zona, con más densidad de pelo, tras tres meses de tratamiento capilar en Deleic"
+          },
+          "sesiones": "3 meses"
+        }
+      ]
+    },
     "paraQuienEs": "Para la caída reaccional o estacional, y para quien quiera mejorar la microcirculación y el aporte de nutrientes que fortalecen y revitalizan el cabello.",
     "proceso": [
       {
