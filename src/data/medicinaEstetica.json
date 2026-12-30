@@ -449,6 +449,22 @@
       }
     ]
   },
+  "resultados": {
+    "texto": "Relleno de ojeras con ácido hialurónico en nuestro centro.",
+    "aviso": "El resultado varía según cada persona, la zona tratada y el número de sesiones.",
+    "casos": [
+      {
+        "antes": {
+          "imagen": "/img/results/ojeras-hialuronico-1-antes.webp",
+          "alt": "Ojo con ojera hundida y oscura antes del relleno con ácido hialurónico"
+        },
+        "despues": {
+          "imagen": "/img/results/ojeras-hialuronico-1-despues.webp",
+          "alt": "El mismo ojo, con la ojera rellena y más uniforme, tras el ácido hialurónico en Deleic"
+        }
+      }
+    ]
+  },
   "combinaciones": {
     "eyebrow": "Mejor en pareja",
     "titulo": "Protocolos que combinan técnicas",

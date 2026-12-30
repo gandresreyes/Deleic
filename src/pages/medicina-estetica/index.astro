@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Foto from "../../components/Foto.astro";
 import { sizesCubre, TRAMOS_HERO, urlImagen } from "../../lib/imagenes";
 import Ubication from "../../components/Ubication.astro";
+import Resultados from "../../components/FacialCorporal/Resultados.astro";
 import {
   gruposPublicados,
   numero,
@@ -502,6 +503,14 @@ const schema = {
       </div>
     </div>
   </section>
+
+  <!-- Antes y después de pacientes del centro, después de los tratamientos -->
+  <Resultados
+    id="resultados"
+    texto={data.resultados.texto}
+    aviso={data.resultados.aviso}
+    casos={data.resultados.casos}
+  />
 
   <!-- Protocolos combinados: bloque burdeos (el de "Novedad" en las fichas)
        para romper la página; en móvil, carrusel horizontal (el de "Otros

@@ -26,7 +26,7 @@ const FUENTES = [
   ["/depilacion-laser/", ["src/pages/depilacion-laser.astro", "src/data/depilacionLaser.json", "src/components/Depilacion", ...UBICACION]],
   ["/facial-corporal/", ["src/pages/facial-corporal/index.astro", "src/data/facialCorporal.json"]],
   ["/facial-corporal/*", ["src/pages/facial-corporal/[id].astro", "src/data/facialCorporal.json", "src/components/FacialCorporal"]],
-  ["/medicina-estetica/", ["src/pages/medicina-estetica", "src/data/medicinaEstetica.json", ...UBICACION]],
+  ["/medicina-estetica/", ["src/pages/medicina-estetica", "src/data/medicinaEstetica.json", "src/components/FacialCorporal/Resultados.astro", ...UBICACION]],
   ["/metodo-deleic/", ["src/pages/metodo-deleic.astro", "src/data/metodoDeleic.json", "src/data/escanerMarcas.json", "src/components/Metodo", ...UBICACION]],
   ["/micropigmentacion/", ["src/pages/micropigmentacion", "src/data/micropigmentacion.json", "src/components/AntesDespues.astro", ...UBICACION]],
   ["/nosotros/", ["src/pages/nosotros.astro", "src/components/ServicesGrid.astro", ...UBICACION]],

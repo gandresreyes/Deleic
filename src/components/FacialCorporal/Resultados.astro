@@ -9,6 +9,8 @@
 // src/assets/img/results/. Antes y después tienen que estar alineadas (nariz,
 // boca y barbilla en el mismo sitio): si no, la línea corta la cara en
 // puntos distintos.
+// Sin `num` (páginas que no numeran sus secciones, como Medicina estética),
+// la cabecera es la estándar: eyebrow y h2 de sección.
 import Foto from "../Foto.astro";
 import AntesDespues from "../AntesDespues.astro";
 
@@ -18,7 +20,7 @@ interface Imagen {
 }
 interface Props {
   id: string;
-  num: string;
+  num?: string;
   texto?: string;
   aviso: string;
   casos: { antes: Imagen; despues: Imagen; sesiones?: string }[];
@@ -44,16 +46,27 @@ const css = varios
 <section
   id={id}
   aria-labelledby={`${id}-titulo`}
-  class="reveal scroll-mt-28 rounded-4xl bg-base-100 seccion-card ring-1 ring-black/5"
+  class="reveal scroll-mt-28 rounded-4xl bg-base-100 seccion-card ring-1 ring-black/5 text-secondary-content"
 >
-  <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest">
-    <span class="tabular-nums text-primary">{num}</span>
-    <span class="h-px w-8 bg-primary/30" aria-hidden="true"></span>
-    <span class="text-secondary-content/65">Resultados reales</span>
-  </div>
+  {
+    num ? (
+      <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest">
+        <span class="tabular-nums text-primary">{num}</span>
+        <span class="h-px w-8 bg-primary/30" aria-hidden="true" />
+        <span class="text-secondary-content/65">Resultados reales</span>
+      </div>
+    ) : (
+      <span class="text-sm font-semibold tracking-widest uppercase text-primary">
+        Resultados reales
+      </span>
+    )
+  }
   <h2
     id={`${id}-titulo`}
-    class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight"
+    class:list={[
+      "mt-3 font-semibold tracking-tight",
+      num ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl",
+    ]}
   >
     Antes y después
   </h2>
