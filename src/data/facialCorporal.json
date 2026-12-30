@@ -133,6 +133,22 @@
       "Mejora las marcas activando tu propio colágeno",
       "Rutina domiciliaria incluida"
     ],
+    "resultados": {
+      "texto": "Un caso tratado en nuestro centro.",
+      "casos": [
+        {
+          "antes": {
+            "imagen": "/img/results/antiacne-1-antes.webp",
+            "alt": "Mejilla con granitos y rojeces de acné antes del tratamiento"
+          },
+          "despues": {
+            "imagen": "/img/results/antiacne-1-despues.webp",
+            "alt": "La misma mejilla, con menos granitos y rojeces, tras una sesión del tratamiento antiacné en Deleic"
+          },
+          "sesiones": "1 sesión"
+        }
+      ]
+    },
     "paraQuienEs": "Para adolescentes y adultos con acné activo, comedones o marcas de acné.",
     "imagen": "/img/facialCorporal/antiacne-marcas.webp",
     "imagenAlt": "Tratamiento antiacné y marcas en Deleic",

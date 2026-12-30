@@ -26,16 +26,19 @@ interface Props {
 
 const { id, num, texto, aviso, casos } = Astro.props;
 const grupo = `${id}-caso`;
+const varios = casos.length > 1;
 
-// El caso marcado es el único que se ve
-const css =
-  `[data-galeria="${id}"] [data-caso]{display:none}` +
-  casos
-    .map(
-      (_, i) =>
-        `[data-galeria="${id}"]:has(input[value="${i}"]:checked) [data-caso="${i}"]{display:block}`,
-    )
-    .join("");
+// El caso marcado es el único que se ve. Con un solo caso no hay miniaturas
+// (ni radios), así que no se oculta nada y el comparador no comparte fila
+const css = varios
+  ? `[data-galeria="${id}"] [data-caso]{display:none}` +
+    casos
+      .map(
+        (_, i) =>
+          `[data-galeria="${id}"]:has(input[value="${i}"]:checked) [data-caso="${i}"]{display:block}`,
+      )
+      .join("")
+  : "";
 ---
 
 <section
@@ -62,11 +65,14 @@ const css =
     )
   }
 
-  <Fragment set:html={`<style>${css}</style>`} />
+  {css && <Fragment set:html={`<style>${css}</style>`} />}
 
   <div
     data-galeria={id}
-    class="mt-8 grid max-w-xl xl:max-w-none xl:grid-cols-[3fr_2fr] gap-5 items-start"
+    class:list={[
+      "mt-8 grid max-w-xl gap-5 items-start",
+      varios && "xl:max-w-none xl:grid-cols-[3fr_2fr]",
+    ]}
   >
     <div>
       {
@@ -77,12 +83,19 @@ const css =
               despues={c.despues}
               nota={c.sesiones}
               aspecto={{ clase: "aspect-square", valor: 1 }}
-              tramos={[
-                ["(min-width: 1536px)", "490px"],
-                ["(min-width: 1280px)", "30vw"],
-                ["(min-width: 640px)", "576px"],
-                ["", "100vw"],
-              ]}
+              tramos={
+                varios
+                  ? [
+                      ["(min-width: 1536px)", "490px"],
+                      ["(min-width: 1280px)", "30vw"],
+                      ["(min-width: 640px)", "576px"],
+                      ["", "100vw"],
+                    ]
+                  : [
+                      ["(min-width: 640px)", "576px"],
+                      ["", "100vw"],
+                    ]
+              }
             />
           </div>
         ))
@@ -90,7 +103,7 @@ const css =
     </div>
 
     {
-      casos.length > 1 && (
+      varios && (
         <fieldset class="xl:mt-7">
           <legend class="sr-only">Elige un caso</legend>
           <div class="grid grid-cols-5 xl:grid-cols-2 gap-2 sm:gap-3">
